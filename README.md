@@ -71,7 +71,7 @@ We are now at the last part of step by step guide on how to simulate STM32 proje
 
 
 ## STM 32 CUBE PROGRAM :
-```
+```c
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
@@ -125,6 +125,31 @@ bool PUSHBUTTON;
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 /* USER CODE BEGIN PFP */
+#include "main.h"
+#include <stdbool.h>
+
+bool PUSHBUTTON;
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+  MX_GPIO_Init();
+
+  while (1)
+  {
+    PUSHBUTTON = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13);
+
+    if (PUSHBUTTON == 0)
+      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
+    else
+      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+  }
+}
+
 
 /* USER CODE END PFP */
 
